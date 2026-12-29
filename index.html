@@ -186,10 +186,24 @@
         .summary-list li {
             background: #fff0f3;
             border-left: 4px solid #ff4d6d;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border-radius: 12px;
-            font-size: 0.98em;
+            font-size: 0.97em;
             color: #2b1055;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+        }
+        .marker {
+            font-size: 1.15em;
+            flex-shrink: 0;
+            line-height: 1.4;
+        }
+        .infinity {
+            font-weight: 800;
+            color: #c9184a;
+            font-size: 1.15em;
         }
         .back-btn {
             background: transparent;
@@ -290,9 +304,13 @@
     <div class="message-box" id="summaryBox">
         <div class="summary-title">Наши итоги года 🥂✨</div>
         <ul class="summary-list">
-            <li>💖 <strong>Пункт 1:</strong> Сюда впишем ваше первое яркое воспоминание или достижение года.</li>
-            <li>🌟 <strong>Пункт 2:</strong> Сюда добавим второй важный момент, который вы пережили вместе.</li>
-            <li>🥰 <strong>Пункт 3:</strong> А здесь будет третий тёплый пункт про вас двоих.</li>
+            <li><span class="marker">⛸️</span><span>Столько раз мы упали — ты упала: <strong>21 раз</strong>, я: <strong>23 раза</strong>. Я в итоге вырвался вперёд, хотя отставал на приличное количество раз, хвхвхвхв</span></li>
+            <li><span class="marker">💋</span><span><span class="infinity">∞</span> поцелуев</span></li>
+            <li><span class="marker">🤗</span><span><span class="infinity">∞</span> обнимашек</span></li>
+            <li><span class="marker">😂</span><span><span class="infinity">∞</span> смеха и смешных моментов</span></li>
+            <li><span class="marker">💌</span><span><span class="infinity">∞</span> сердечек и поцелуев было в нашем чате</span></li>
+            <li><span class="marker">🔥</span><span><span class="infinity">∞</span> реакций в нашем чате, а чаще всего было именно ❤️‍🔥</span></li>
+            <li><span class="marker">🛍️</span><span>Вспомни Double jump или же пакетик ХАПХВАПХАВПХВАХАВПХВА</span></li>
         </ul>
         <div class="center-actions">
             <button type="button" class="hug-btn" onclick="sendHugs()">Поймать обнимашки 🤗</button>
@@ -333,7 +351,7 @@ function sendHugs() {
 }
 
 function burstHearts(count) {
-    const emojis = ['💖', '✨', '❄️', '🎄', '🥰', '🎁'];
+    const emojis = ['💖', '✨', '❄️', '🎄', '🥰', '🎁', '❤️‍🔥'];
     for (let i = 0; i < count; i++) {
         setTimeout(function() {
             const heart = document.createElement('div');
