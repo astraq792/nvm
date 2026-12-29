@@ -21,7 +21,6 @@
             position: relative;
         }
 
-        /* Новогодняя гирлянда сверху */
         .garland {
             position: fixed;
             top: 0;
@@ -49,7 +48,6 @@
             100% { opacity: 1; transform: scale(1.15); }
         }
 
-        /* Снежинки и звёздочки */
         .snowflake {
             position: fixed;
             top: -15px;
@@ -64,7 +62,6 @@
             to { transform: translateY(105vh) rotate(360deg); }
         }
 
-        /* Главная карточка со стеклянным эффектом */
         .card {
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(16px);
@@ -80,7 +77,6 @@
             transition: all 0.5s ease;
         }
 
-        /* Милая картинка зайки */
         .illustration {
             width: 190px;
             height: 190px;
@@ -111,7 +107,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Кнопка */
         .btn {
             background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 50%, #ff8fa3 100%);
             color: white;
@@ -123,19 +118,15 @@
             cursor: pointer;
             box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
         .btn:hover {
             transform: translateY(-3px) scale(1.03);
             box-shadow: 0 12px 30px rgba(255, 77, 109, 0.7);
         }
-        .btn:active { transform: scale(0.97); }
 
-        /* Скрытый блок с поздравлением */
         .message-box {
             display: none;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             border-radius: 24px;
             padding: 25px 20px;
             margin-top: 15px;
@@ -156,7 +147,7 @@
             background: linear-gradient(135deg, #7209b7, #b5179e);
             color: #fff;
             border: none;
-            padding: 10px 22px;
+            padding: 12px 24px;
             border-radius: 30px;
             font-size: 0.95em;
             font-weight: 700;
@@ -166,7 +157,6 @@
         }
         .hug-btn:hover { transform: scale(1.05); }
 
-        /* Летящие сердечки при нажатии */
         .floating-heart {
             position: fixed;
             font-size: 24px;
@@ -182,11 +172,9 @@
 </head>
 <body>
 
-<!-- Гирлянда -->
 <div class="garland" id="garland"></div>
 
 <div class="card">
-    <!-- Милая векторная иллюстрация новогоднего зайки -->
     <div class="illustration">
         <svg viewBox="0 0 220 220" xmlns="http://w3.org">
             <defs>
@@ -204,25 +192,20 @@
                 </linearGradient>
             </defs>
 
-            <!-- Мягкое сияние за зайкой -->
             <circle cx="110" cy="115" r="85" fill="rgba(255, 182, 193, 0.2)"/>
 
-            <!-- Длинные ушки зайки -->
             <ellipse cx="78" cy="55" rx="16" ry="42" transform="rotate(-15 78 55)" fill="url(#fur)" stroke="#ffb3c1" stroke-width="3"/>
             <ellipse cx="78" cy="55" rx="8" ry="30" transform="rotate(-15 78 55)" fill="#ffccd5"/>
             
             <ellipse cx="142" cy="55" rx="16" ry="42" transform="rotate(15 142 55)" fill="url(#fur)" stroke="#ffb3c1" stroke-width="3"/>
             <ellipse cx="142" cy="55" rx="8" ry="30" transform="rotate(15 142 55)" fill="#ffccd5"/>
 
-            <!-- Голова -->
             <circle cx="110" cy="115" r="54" fill="url(#fur)" stroke="#ffb3c1" stroke-width="3"/>
 
-            <!-- Новогодний колпачок между ушек -->
             <path d="M82,68 Q110,18 142,68 Z" fill="url(#hat)"/>
             <rect x="78" y="62" width="66" height="14" rx="7" fill="#ffffff"/>
             <circle cx="145" cy="48" r="10" fill="#ffffff"/>
 
-            <!-- Большие милые глазки с бликами -->
             <circle cx="88" cy="112" r="8" fill="#2b1055"/>
             <circle cx="85" cy="109" r="3" fill="#ffffff"/>
             <circle cx="90" cy="114" r="1.5" fill="#ffffff"/>
@@ -231,22 +214,17 @@
             <circle cx="129" cy="109" r="3" fill="#ffffff"/>
             <circle cx="134" cy="114" r="1.5" fill="#ffffff"/>
 
-            <!-- Румянец -->
             <ellipse cx="74" cy="124" rx="10" ry="6" fill="#ff758f" opacity="0.5"/>
             <ellipse cx="146" cy="124" rx="10" ry="6" fill="#ff758f" opacity="0.5"/>
 
-            <!-- Носик и улыбка -->
             <ellipse cx="110" cy="121" rx="5" ry="3.5" fill="#ff4d6d"/>
             <path d="M101,127 Q105.5,134 110,127 Q114.5,134 119,127" fill="none" stroke="#2b1055" stroke-width="2.5" stroke-linecap="round"/>
 
-            <!-- Подарок в лапках -->
             <rect x="82" y="148" width="56" height="44" rx="8" fill="url(#gift)" stroke="#e76f51" stroke-width="2.5"/>
             <rect x="106" y="148" width="8" height="44" fill="#ff4d6d"/>
             <rect x="82" y="166" width="56" height="8" fill="#ff4d6d"/>
-            <!-- Бантик -->
             <circle cx="110" cy="148" r="6" fill="#ff4d6d"/>
 
-            <!-- Лапки -->
             <ellipse cx="82" cy="168" rx="11" ry="8" fill="#ffffff" stroke="#ffb3c1" stroke-width="2.5"/>
             <ellipse cx="138" cy="168" rx="11" ry="8" fill="#ffffff" stroke="#ffb3c1" stroke-width="2.5"/>
         </svg>
@@ -258,3 +236,22 @@
     <button class="btn" id="openBtn" onclick="openCard()">Открыть поздравление 🎁</button>
 
     <!-- ЗДЕСЬ БУДЕТ ВАШ ТЕКСТ -->
+    <div class="message-box" id="greetingText">
+        <p><strong>С Новым годом, моя самая прекрасная! 🎄💖</strong><br><br>
+        Здесь будет твоё тёплое поздравление — просто напиши мне текст, и я вставлю его сюда так, чтобы он выглядел идеально.</p>
+        <button class="hug-btn" onclick="sendHugs()">Поймать обнимашки 🤗✨</button>
+    </div>
+</div>
+
+<script>
+    const garland = document.getElementById('garland');
+    const bulbCount = Math.floor(window.innerWidth / 35);
+    for (let i = 0; i < bulbCount; i++) {
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        garland.appendChild(bulb);
+    }
+
+    function openCard() {
+        document.getElementById('openBtn').style.display = 'none';
+        document.getElementById('subText').innerText = 'Пусть этот год принесёт нам море счастья ✨';
