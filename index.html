@@ -1,231 +1,235 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Волшебного Нового Года! ✨🎄</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-    background: radial-gradient(circle at top, #2b1055 0%, #1a0b2e 50%, #0f051d 100%);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Nunito', sans-serif;
-    overflow-x: hidden;
-    padding: 20px;
-    position: relative;
-}
-.garland {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    z-index: 10;
-    pointer-events: none;
-}
-.bulb {
-    width: 14px;
-    height: 22px;
-    border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
-    margin-top: -4px;
-    animation: glow 1.5s infinite alternate;
-}
-.bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 5px 20px #ff4d6d; animation-delay: 0s; }
-.bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 5px 20px #ffd166; animation-delay: 0.4s; }
-.bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 5px 20px #06d6a0; animation-delay: 0.8s; }
-.bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 5px 20px #4cc9f0; animation-delay: 1.2s; }
-@keyframes glow {
-    0% { opacity: 0.4; transform: scale(0.9); }
-    100% { opacity: 1; transform: scale(1.15); }
-}
-.snowflake {
-    position: fixed;
-    top: -15px;
-    color: #fff;
-    user-select: none;
-    z-index: 1;
-    pointer-events: none;
-    animation: fall linear infinite;
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-}
-@keyframes fall {
-    to { transform: translateY(105vh) rotate(360deg); }
-}
-.card {
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: 32px;
-    padding: 35px 24px;
-    max-width: 460px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1.5px rgba(255, 255, 255, 0.25);
-    position: relative;
-    z-index: 5;
-}
-.illustration {
-    width: 165px;
-    height: 165px;
-    margin: 0 auto 12px;
-    animation: float 3.5s ease-in-out infinite;
-    filter: drop-shadow(0 10px 15px rgba(255, 117, 143, 0.35));
-}
-@keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(-1deg); }
-    50% { transform: translateY(-10px) rotate(2deg); }
-}
-h1 {
-    font-family: 'Marck Script', cursive;
-    background: linear-gradient(90deg, #ffccd5, #fff0f3, #ffd166);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 2.6em;
-    line-height: 1.2;
-    margin-bottom: 10px;
-    filter: drop-shadow(0 2px 10px rgba(255, 77, 109, 0.4));
-}
-.subtitle {
-    color: #e0aaff;
-    font-size: 0.98em;
-    margin-bottom: 22px;
-}
-.btn {
-    background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 50%, #ff8fa3 100%);
-    color: white;
-    border: none;
-    padding: 15px 30px;
-    font-size: 1.05em;
-    font-weight: 800;
-    border-radius: 50px;
-    cursor: pointer;
-    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 20;
-}
-.btn:hover {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 12px 30px rgba(255, 77, 109, 0.7);
-}
-.message-box {
-    display: none;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 24px;
-    padding: 24px 20px;
-    margin-top: 12px;
-    color: #2b1055;
-    font-size: 1.03em;
-    line-height: 1.65;
-    text-align: left;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    animation: popUp 0.6s ease-out;
-}
-.message-box p {
-    margin-bottom: 12px;
-}
-.center-actions {
-    text-align: center;
-    margin-top: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    align-items: center;
-}
-.summary-btn {
-    background: linear-gradient(135deg, #ff4d6d, #ff758f);
-    color: #fff;
-    border: none;
-    padding: 13px 26px;
-    border-radius: 30px;
-    font-size: 0.98em;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
-    transition: transform 0.2s;
-    width: 100%;
-    max-width: 280px;
-}
-.summary-btn:hover { transform: scale(1.04); }
-.hug-btn {
-    background: linear-gradient(135deg, #7209b7, #b5179e);
-    color: #fff;
-    border: none;
-    padding: 11px 22px;
-    border-radius: 30px;
-    font-size: 0.92em;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 5px 15px rgba(181, 23, 158, 0.35);
-    transition: transform 0.2s;
-    width: 100%;
-    max-width: 280px;
-}
-.hug-btn:hover { transform: scale(1.04); }
-.summary-title {
-    font-family: 'Marck Script', cursive;
-    font-size: 2em;
-    color: #c9184a;
-    text-align: center;
-    margin-bottom: 14px;
-}
-.summary-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 16px;
-}
-.summary-list li {
-    background: #fff0f3;
-    border-left: 4px solid #ff4d6d;
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-size: 0.98em;
-    color: #2b1055;
-}
-.back-btn {
-    background: transparent;
-    color: #7209b7;
-    border: 2px solid #7209b7;
-    padding: 9px 20px;
-    border-radius: 30px;
-    font-size: 0.9em;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-.back-btn:hover {
-    background: #7209b7;
-    color: #fff;
-}
-@keyframes popUp {
-    0% { opacity: 0; transform: scale(0.85) translateY(15px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-.floating-heart {
-    position: fixed;
-    font-size: 24px;
-    pointer-events: none;
-    z-index: 999;
-    animation: flyUp 2.5s ease-out forwards;
-}
-@keyframes flyUp {
-    0% { opacity: 1; transform: translateY(0) scale(0.5); }
-    100% { opacity: 0; transform: translateY(-250px) scale(1.4) rotate(20deg); }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волшебного Нового Года! ✨🎄</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at top, #2b1055 0%, #1a0b2e 50%, #0f051d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .bulb {
+            width: 14px;
+            height: 22px;
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+            margin-top: -4px;
+            animation: glow 1.5s infinite alternate;
+        }
+        .bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 5px 20px #ff4d6d; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 5px 20px #ffd166; animation-delay: 0.4s; }
+        .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 5px 20px #06d6a0; animation-delay: 0.8s; }
+        .bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 5px 20px #4cc9f0; animation-delay: 1.2s; }
+        @keyframes glow {
+            0% { opacity: 0.4; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: #fff;
+            user-select: none;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear infinite;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 35px 24px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+            position: relative;
+            z-index: 5;
+        }
+        .illustration {
+            width: 165px;
+            height: 165px;
+            margin: 0 auto 12px;
+            animation: float 3.5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 15px rgba(255, 117, 143, 0.35));
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            background: linear-gradient(90deg, #ffccd5, #fff0f3, #ffd166);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.3em;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 10px rgba(255, 77, 109, 0.4));
+        }
+        .subtitle {
+            color: #e0aaff;
+            font-size: 0.98em;
+            margin-bottom: 22px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 50%, #ff8fa3 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.05em;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 20;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.7);
+        }
+        .message-box {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 24px 20px;
+            margin-top: 12px;
+            color: #2b1055;
+            font-size: 1.02em;
+            line-height: 1.65;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            animation: popUp 0.6s ease-out;
+        }
+        .message-box p {
+            margin-bottom: 12px;
+        }
+        .center-actions {
+            text-align: center;
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        .summary-btn {
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            color: #fff;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 30px;
+            font-size: 0.98em;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s;
+            width: 100%;
+            max-width: 280px;
+        }
+        .summary-btn:hover { transform: scale(1.04); }
+        .hug-btn {
+            background: linear-gradient(135deg, #7209b7, #b5179e);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 0.92em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(181, 23, 158, 0.35);
+            transition: transform 0.2s;
+            width: 100%;
+            max-width: 280px;
+        }
+        .hug-btn:hover { transform: scale(1.04); }
+        .summary-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-size: 1.75em;
+            color: #c9184a;
+            text-align: center;
+            margin-bottom: 14px;
+            font-weight: bold;
+        }
+        .summary-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .summary-list li {
+            background: #fff0f3;
+            border-left: 4px solid #ff4d6d;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.98em;
+            color: #2b1055;
+        }
+        .back-btn {
+            background: transparent;
+            color: #7209b7;
+            border: 2px solid #7209b7;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            max-width: 280px;
+        }
+        .back-btn:hover {
+            background: #7209b7;
+            color: #fff;
+        }
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .floating-heart {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 999;
+            animation: flyUp 2.5s ease-out forwards;
+        }
+        @keyframes flyUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.5); }
+            100% { opacity: 0; transform: translateY(-250px) scale(1.4) rotate(20deg); }
+        }
+    </style>
 </head>
 <body>
 <div class="garland" id="garland"></div>
 <div class="card">
     <div class="illustration">
-        <svg viewBox="0 0 220 220" xmlns="http://w3.org">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <radialGradient id="fur" cx="50%" cy="40%" r="60%">
                     <stop offset="0%" stop-color="#ffffff"/>
@@ -278,3 +282,83 @@ h1 {
         <p>Я хочу, чтобы у нас также было всё хорошо и ахуенно всегда. Да, бывало множество ссор, хоть и некоторые даже из-за пустяков, но мы же всё равно со всеми всегда справлялись. Хочу сказать спасибо тебе за то, что ты всегда со мной и рядом. ❤️</p>
         <div class="center-actions">
             <button type="button" class="summary-btn" onclick="openSummary()">Перейти к итогам года ✨</button>
+            <button type="button" class="hug-btn" onclick="sendHugs()">Поймать обнимашки 🤗</button>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: ИТОГИ ГОДА -->
+    <div class="message-box" id="summaryBox">
+        <div class="summary-title">Наши итоги года 🥂✨</div>
+        <ul class="summary-list">
+            <li>💖 <strong>Пункт 1:</strong> Сюда впишем ваше первое яркое воспоминание или достижение года.</li>
+            <li>🌟 <strong>Пункт 2:</strong> Сюда добавим второй важный момент, который вы пережили вместе.</li>
+            <li>🥰 <strong>Пункт 3:</strong> А здесь будет третий тёплый пункт про вас двоих.</li>
+        </ul>
+        <div class="center-actions">
+            <button type="button" class="hug-btn" onclick="sendHugs()">Поймать обнимашки 🤗</button>
+            <button type="button" class="back-btn" onclick="backToGreeting()">← Вернуться к поздравлению</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const garland = document.getElementById('garland');
+const bulbCount = Math.floor(window.innerWidth / 35);
+for (let i = 0; i < bulbCount; i++) {
+    const bulb = document.createElement('div');
+    bulb.className = 'bulb';
+    garland.appendChild(bulb);
+}
+
+function openCard() {
+    document.getElementById('openBtn').style.display = 'none';
+    document.getElementById('subText').innerText = 'Для самой любимой девочки ✨';
+    document.getElementById('greetingText').style.display = 'block';
+    burstHearts(25);
+}
+
+function openSummary() {
+    document.getElementById('greetingText').style.display = 'none';
+    document.getElementById('summaryBox').style.display = 'block';
+    burstHearts(20);
+}
+
+function backToGreeting() {
+    document.getElementById('summaryBox').style.display = 'none';
+    document.getElementById('greetingText').style.display = 'block';
+}
+
+function sendHugs() {
+    burstHearts(18);
+}
+
+function burstHearts(count) {
+    const emojis = ['💖', '✨', '❄️', '🎄', '🥰', '🎁'];
+    for (let i = 0; i < count; i++) {
+        setTimeout(function() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = (15 + Math.random() * 70) + 'vw';
+            heart.style.top = (50 + Math.random() * 35) + 'vh';
+            document.body.appendChild(heart);
+            setTimeout(function() { heart.remove(); }, 2500);
+        }, i * 60);
+    }
+}
+
+function createSnowflake() {
+    const snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.innerHTML = ['❄️', '✨', '•', '❅'][Math.floor(Math.random() * 4)];
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.fontSize = (Math.random() * 12 + 10) + 'px';
+    snow.style.animationDuration = (Math.random() * 4 + 4) + 's';
+    snow.style.opacity = Math.random() * 0.8 + 0.2;
+    document.body.appendChild(snow);
+    setTimeout(function() { snow.remove(); }, 8000);
+}
+setInterval(createSnowflake, 200);
+</script>
+</body>
+</html>
